@@ -1,0 +1,151 @@
+---
+title: "Lab_2"
+author: "June Cumento"
+date: "2026-09-01"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+##LAB QUESTION Q1: Make the plot from the above code. Formulate a plot where the y-axis states the Sepal Length, the x-axis is blank, the title indicates that the plot is of genus Iris (ignore italics for now), and the color of the boxplot is blue. Do not copy and paste the code – retype it.
+
+```{r}
+boxplot(iris$Sepal.Length, ylab = "Sepal Length", xlab = "", main = "Iris", col = "blue")
+```
+
+##LAB QUESTION Q2: Plot Iris Petal Width by species. Make sure the boxplot has a proper title and axes. Color setosa red, versicolor blue, and virginica yellow.  
+
+```{r}
+boxplot(iris$Petal.Width~iris$Species,
+ylab = "Petal Width", xlab = "Species", main = "Iris", col = c("red", "blue", "yellow"))
+```
+
+##LAB QUESTION Q3: Open the help page for the function lm(). What are its first four arguments? 
+
+##The first four arguments are "formula", "data", "subset", and "weights".
+
+
+##LAB QUESTION Q4: How does the order of the variables in the formula correspond to the order of the variables in the plot? 
+
+##The first variable in the formula represents the y-axis (response/dependent: Petal Width) and the second variable represents the x-axis (predictor/independent: Petal Length)
+
+
+##LAB QUESTION Q5: Which arguments control which of the line parameters? Generate the plot where the line is grey, the line type is dashed, and the line width is five units. 
+
+##The col="" argument controls color, lty="" controls line type/style, and lwd="" controls line width.
+
+```{r}
+mod = lm(iris$Petal.Width~iris$Petal.Length)
+plot(iris$Petal.Length,iris$Petal.Width)
+abline(mod,col="grey",lty=3,lwd="5")
+```
+
+
+##LAB QUESTION Q6: What is the R2 and p-value of the line? Is the line significantly different from a slope of 0?
+
+```{r}
+summary(mod)
+```
+##R^2 = 0.9271; p-value = <2.2e-16
+
+
+##LAB QUESTION Q7: Generate an x-y plot with a line of best fit for the relationship between Sepal Length and Sepal Width, with Sepal Width as the response variable. Make each species its own color and shape. Report the intercept, slope, R2, and p value for the line of best fit. Include a legend in the top-left corner of the plot.  
+
+```{r}
+plot(iris$Sepal.Length,iris$Sepal.Width,col =as.numeric(as.factor(iris$Species)),pch=as.numeric(as.factor(iris$Species)), ylab = "Sepal.Width", xlab = "Sepal.Length")
+lm(formula=iris$Sepal.Width~iris$Sepal.Length)
+abline(a=3.41895,b=-0.06188)
+
+##Intercept = 3.41895; slope = -0.06188
+
+mod = lm(formula=iris$Sepal.Width~iris$Sepal.Length)
+abline(mod,col="purple")
+
+summary(mod)
+
+##R^2 = 0.01382; p-value = 0.1519
+
+legend("topleft", legend = levels(iris$Species), col = 1:3, pch = 19, title = "Species")
+```
+
+##LAB QUESTION Q8: Write a simple function that takes in two arguments, x and y, and then adds them together.  
+
+```{r}
+x <- 15
+y <- 5
+
+add <- function(value, y)
++ {res <- x+y
+return(res)}
+
+add(x,y)
+```
+
+
+##LAB QUESTION Q9: Write code that will generate a loop to print out every even number between 20 and 30, inclusive.
+
+```{r}
+for(i in c( 20, 22, 24, 26, 28, 30))
+  {print(i)}
+```
+
+##LAB QUESTION Q10: Write code that will generate a random sample of these ten prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.  
+
+```{r}
+y <- c(2, 3, 5, 7, 11, 13, 17, 19, 23, 29)
+sample(y)
+```
+
+
+##LAB QUESTION Q11: Generate 100 data points from all four distributions mentioned. Explicitly state your arguments used and plot the results with both a histogram and a density function. 
+
+## Normal Distribution
+
+```{r}
+norm = rnorm(n=100)
+hist(norm)
+plot(density(norm))
+```
+
+## Chi-Squared Distribution
+
+```{r}
+rchisq
+args(rchisq)
+chisq = rchisq(n=100, 99, ncp=0)
+hist(chisq)
+plot(density(chisq))
+```
+
+## Binomial Distribution
+
+```{r}
+rbinom
+args(rbinom)
+binom = rbinom(n = 100, 1, 0.50)
+hist(binom)
+plot(density(binom))
+```
+
+## Uniform Distribution
+
+```{r}
+runif
+args(runif)
+unif = runif(n = 100, min = 0, max = 1)
+hist(unif)
+plot(density(unif))
+```

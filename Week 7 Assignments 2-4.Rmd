@@ -1,0 +1,123 @@
+---
+title: "Week 7 Assignments 2-4"
+author: "June Cumento"
+date: "2026-10-06"
+output:
+  word_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+## Species dataset -- Poisson GLM & model selection framework
+```{r}
+library(readr)
+species <- read_csv("Bio_620_Datasets_10Sep2026/Datasets/species.csv")
+
+modintspecies <- glm(Species~1, data = species, family = "poisson")
+mod1species <- glm(Species~Biomass, data = species, family = "poisson")
+mod2species <- glm(Species~pH, data = species, family = "poisson")
+mod3species <- glm(Species~Biomass + pH, data = species, family = "poisson")
+mod4species <- glm(Species~Biomass * pH, data = species, family = "poisson")
+
+library(AICcmodavg)
+
+AICc(modintspecies)
+AICc(mod1species)
+AICc(mod2species)
+AICc(mod3species)
+AICc(mod4species)
+
+speciesmodels <- list(Mod1 = mod1species, Mod2 = mod2species, Mod3 = mod3species, Mod4 = mod4species)
+
+names(speciesmodels) <- c("Biomass", "pH", "Biomass + pH", "Biomass * pH")
+
+aictab(cand.set = speciesmodels)
+summary(mod4species)
+```
+
+## Bolger/Isolation dataset -- logistic regression & model selection framework
+```{r}
+bolger <- read_csv("Bio_620_Datasets_10Sep2026/Datasets/bolger.csv")
+
+modintbolger <- glm(RODENTSP~1, data = bolger, family = "binomial")
+mod1bolger <- glm(RODENTSP~PERSHRUB, data = bolger, family = "binomial")
+mod2bolger <- glm(RODENTSP~DISTX, data = bolger, family = "binomial")
+mod3bolger <- glm(RODENTSP~AGE, data = bolger, family = "binomial")
+mod4bolger <- glm(RODENTSP~PERSHRUB + DISTX + AGE, data = bolger, family = "binomial")
+mod5bolger <- glm(RODENTSP~DISTX * AGE, data = bolger, family = "binomial")
+
+AICc(modintbolger)
+AICc(mod1bolger)
+AICc(mod2bolger)
+AICc(mod3bolger)
+AICc(mod4bolger)
+
+
+bolgermodels <- list(Mod1 = mod1bolger, Mod2 = mod2bolger, Mod3 = mod3bolger, Mod4 = mod4bolger, Mod5=mod5bolger)
+
+names(bolgermodels) <- c("Percent Shrub Cover", "Distance", "Time", "Percent Shrub Cover + Distance + Time", "Distance * Time")
+
+aictab(cand.set = bolgermodels)
+summary(mod1bolger)
+```
+
+## Mole Rat dataset -- Gamma GLM & model selection framework
+```{r}
+molerat <- read_csv("Bio_620_Datasets_10Sep2026/Datasets/molerat.csv")
+
+modintmr <- glm(lnenergy~1, data = molerat, family = "Gamma")
+mod1mr <- glm(lnenergy~lnmass, data = molerat, family = "Gamma")
+mod2mr <- glm(lnenergy~caste, data = molerat, family = "Gamma")
+mod3mr <- glm(lnenergy~lnmass + caste, data = molerat, family = "Gamma")
+mod4mr <- glm(lnenergy~lnmass * caste, data = molerat, family = "Gamma")
+
+AICc(modintmr)
+AICc(mod1mr)
+AICc(mod2mr)
+AICc(mod3mr)
+AICc(mod4mr)
+
+moleratmodels <- list(Mod1 = mod1mr, Mod2 = mod2mr, Mod3 = mod3mr, Mod4 = mod4mr)
+
+names(moleratmodels) <- c("Body Mass", "Caste", "Body Mass + Caste", "Body Mass * Caste")
+
+aictab(cand.set = moleratmodels)
+summary(mod3mr)
+```
+
+## Assignment 5
+
+modintpt <- glm(lign~1, data = plantTraits, family = "binomial")
+mod1pt <- glm(lign~vegaer, data = plantTraits, family = "binomial")
+mod2pt <- glm(lign~vegsout, data = plantTraits, family = "binomial")
+mod3pt <- glm(lign~autopoll, data = plantTraits, family = "binomial")
+mod4pt <- glm(lign~insects, data = plantTraits, family = "binomial")
+mod5pt <- glm(lign~wind, data = plantTraits, family = "binomial")
+mod6pt <- glm(lign~vegaer + vegsout, data = plantTraits, family = "binomial")
+mod7pt <- glm(lign~vegaer * vegsout, data = plantTraits, family = "binomial")
+
+AICc(modintpt)
+AICc(mod1pt)
+AICc(mod2pt)
+AICc(mod3pt)
+AICc(mod4pt)
+AICc(mod5pt)
+AICc(mod6pt)
+AICc(mod7pt)
+
+plantTraitmodels <- list(ModNull = modintpt, Mod1 = mod1pt, Mod2 = mod2pt, Mod3 = mod3pt, Mod4 = mod4pt, Mod5=mod5pt, Mod6 = mod6pt, Mod7 = mod7pt)
+
+names(plantTraitmodels) <- c("Int", "AerVegProp", "UndVegProp", "SelfPoll", "InsectPoll", "WindPoll", "Aer+UndVP", "Aer * UndVP")
+
+aictab(cand.set = plantTraitmodels)
+summary(mod3pt)
+

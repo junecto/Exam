@@ -1,0 +1,84 @@
+---
+title: "Assignment_5.Rmd"
+author: "June Cumento"
+date: "2026-09-04"
+output:
+  word_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+## oat.csv
+
+## Hypothesis: Cereal yield is affected by the number of oat grains per ear.
+
+## Variables included: Numerical/continuous ("yield") 
+
+## Response variable: "yield"; Focal predictor: "grain"
+
+## dotplot with outlier -- The data will be skewed.
+
+```{r}
+oat <- read.csv("Datasets/oat.csv")
+
+dotchart(oat$grain, xlab = "grain")
+
+hist(oat$grain)
+plot(oat$grain,oat$yield, ylab = "Yield", xlab = "Grain")
+lm(formula=oat$yield~oat$grain)
+abline(a=5.380e+00,b=1.709e-05)
+```
+## dotplot without outlier
+```{r}
+Q1 <- quantile(oat$grain, 0.25)
+Q3 <- quantile(oat$grain, 0.75)
+IQR_val <- IQR(oat$grain)
+lower_bound <- Q1 - 1.5 * IQR_val
+upper_bound <- Q3 + 1.5 * IQR_val
+oat.grain.no.outlier <- subset(oat, grain >= lower_bound & grain <= upper_bound)
+print(oat.grain.no.outlier)
+
+hist(oat.grain.no.outlier$grain)
+plot(oat.grain.no.outlier$grain, oat.grain.no.outlier$yield, ylab = "Yield", xlab = "Grain")
+lm(formula=oat.grain.no.outlier$yield~oat.grain.no.outlier$grain)
+abline(a=3.5987, b =0.0781)
+```
+
+## The number of seeds is related to the yield, and a positive relationship can be seen. Thus, a predictive model for the yield can be made using the lm() and abline() functions.
+
+## bacteria.csv
+
+## Hypothesis: Carcinomas are related to the presence of toxins produced by pathenogenic bacteria in the body.
+
+## Variables included: categorical ("species" and "diagnosis) and numerical/continuous ("toxin")
+
+## Response variable: "toxin"; Focal predictor: "species"; Covariate: "diagnosis"
+
+```{r}
+bacteria <- read.csv("Datasets/bacteria.csv")
+
+table(bacteria$species, bacteria$diagnosis)
+
+bacteria$diagnosis <- as.factor(bacteria$diagnosis)
+
+plot(bacteria$diagnosis, bacteria$toxin, col = 1:4, ylab = "Toxin", xlab ="Diagnosis")
+
+library(ggplot2)
+ggplot(data = bacteria, aes(x = diagnosis, y = toxin, shape = species, color = species)) +   geom_jitter(size = 3, width = 0.2, height = 0, alpha = 0.8) +   theme_minimal() + labs(
+     title = "",
+     x = "Diagnosis",
+     y = "Toxin",
+     shape = "Species",
+     color = "Species") + 
+  theme(plot.title = element_text(face = "bold", size = 14), axis.title = element_text(face = "bold"))
+```
+## The amount of toxin produced by the four bacteria is similar in patients diagnosed with apendicitis and skin abcesses, but toxins produced by bacterias A and D are noticeably the highest in patients diagnosed with intestinal and rectum carcinomas. In intestinal and rectum carcinoma patients, bacterias A and D could be used as indicators.

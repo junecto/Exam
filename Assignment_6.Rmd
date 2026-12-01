@@ -1,0 +1,31 @@
+---
+title: "Assignment_6.Rmd"
+author: "June Cumento"
+date: "2026-09-04"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+argiope.fecundity <- read.csv("Datasets/Argiope_fecundity.csv")
+View(argiope.fecundity)
+
+plot(argiope.fecundity$Eggs~argiope.fecundity$CW, ylab = "Eggs", xlab = "Cephalothorax Width (mm)", main = "Predicting the Amount of Eggs Laid with Cephalothorax Width")
+lm(formula = argiope.fecundity$Eggs~argiope.fecundity$CW)
+abline(a =-410.2, b= 189.2)
+
+fecundity.model <- lm(argiope.fecundity$Eggs~argiope.fecundity$CW, data = argiope.fecundity)
+summary(fecundity.model)
+```
+## p-value = 1.282e-06; CW IS a statistically significant predictor and the relationship is most likely not random.
+
+## Multiple R-Squared = 0.2763; HOWEVER only 27.63% of the variation is explained by cephalothorax width, however egg count is determined by other factors.

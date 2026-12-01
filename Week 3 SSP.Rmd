@@ -1,0 +1,43 @@
+---
+title: "Week 3 SSP"
+author: "June Cumento"
+date: "2026-09-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+## Hypothesis: 
+
+## One main question: Does the count of the number of plant species on experimental plots differ as a function of total plot biomass and plot soil pH? 
+
+## Types of Variables:  
+
+## Response variables: Species
+
+## Focal predictor: Biomass and pH
+
+```{r}
+species$pH <- factor(species$pH, levels = c("low", "mid", "high"))
+species$pH_numeric <- as.numeric(species$pH)
+```
+## Pairwise scatterplots & correlation matrices
+```{r}
+pairs(species[, c("Species", "Biomass", "pH_numeric")])
+
+pairs(species[, c("Species", "Biomass", "pH_numeric")], col = c("tomato", "forestgreen", "deepskyblue")[species$pH_numeric], pch = 16, main = "")
+
+spearman_species <- cor(species[, c("Species", "Biomass", "pH_numeric")], use = "complete.obs", method = "spearman")
+
+print(spearman_species)
+
+corrplot::corrplot(spearman_species, method = "number")
+
+plot(species$Species~species$Biomass, ylab = "Number of Plant Species", xlab = "Biomass", col = c("tomato", "forestgreen", "deepskyblue")[species$pH_numeric], pch = 16)
+lm(formula = species$Species ~ species$Biomass)
+abline(a=23.676, b= -1.186)
+
+plot(species$Species~species$pH_numeric, ylab = "Number of Plant Species", xlab = "Soil pH", col = c("tomato", "forestgreen", "deepskyblue")[species$pH_numeric], pch = 16)
+lm(formula = species$Species ~ species$pH_numeric)
+abline(a=4.222, b= 7.617)

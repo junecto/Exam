@@ -1,0 +1,64 @@
+---
+title: "Week 6 Assignmnet 6"
+author: "June Cumento"
+date: "2026-10-04"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+intmodpt <- lm(plantTraits$durflow ~ 1)
+
+mod1pt <- lm(plantTraits$durflow ~ plantTraits$pdias + plantTraits$longindex + plantTraits$height + plantTraits$begflow + plantTraits$autopoll + plantTraits$insects + plantTraits$wind)
+
+mod2pt <- lm(plantTraits$durflow ~ plantTraits$pdias)
+
+mod3pt <- lm(plantTraits$durflow ~ plantTraits$longindex)
+
+mod4pt <- lm(plantTraits$durflow ~ plantTraits$height)
+
+mod5pt <- lm(plantTraits$durflow ~ plantTraits$begflow)
+
+mod6pt <- lm(plantTraits$durflow ~ plantTraits$autopoll)
+
+mod7pt <- lm(plantTraits$durflow ~ plantTraits$insects)
+
+mod8pt <- lm(plantTraits$durflow ~ plantTraits$wind)
+
+mod9pt <- lm(plantTraits$durflow ~ plantTraits$height + plantTraits$begflow)
+
+mod10pt <- lm(plantTraits$durflow ~ plantTraits$autopoll + plantTraits$insects + plantTraits$wind)
+
+mod11pt <- lm(plantTraits$durflow ~ plantTraits$pdias + plantTraits$longindex)
+
+library(AICcmodavg)
+
+AICc(intmodpt)
+
+AICc(mod1pt)
+AICc(mod2pt)
+AICc(mod3pt)
+AICc(mod4pt)
+AICc(mod5pt)
+AICc(mod6pt)
+AICc(mod7pt)
+AICc(mod8pt)
+AICc(mod9pt)
+AICc(mod10pt)
+AICc(mod11pt)
+
+modelspt <- list(all = mod1pt, Mod2 = mod2pt, Mod3 = mod3pt, Mod4 = mod4pt, Mod5 = mod5pt, Mod6 = mod6pt, Mod7 = mod7pt, Mod8 = mod8pt, Mod9 = mod9pt, Mod10 = mod10pt, Mod11 = mod11pt)
+
+names(modelspt) <- c("Full Model", "DiasporeMass", "SeedBankLongevity", "Height", "TimeOfFirstFlowering", "SelfPollination", "InsectPollination", "WindPollination", "Height + TimeOfFirstFlowering", "SelfPollination + InsectPollination + WindPollination", "DiasporeMass + SeedBankLongevity")
+
+aictab(cand.set = modelspt)
+
+summary(mod11pt)

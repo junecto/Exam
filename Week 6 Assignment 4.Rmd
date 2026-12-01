@@ -1,0 +1,89 @@
+---
+title: "Assignment 4"
+author: "June Cumento"
+date: "2026-09-29"
+output:
+  word_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+library(readr)
+Cell_Inhibition_Schoenfeld <- read_csv("Datasets/Cell_Inhibition_Schoenfeld.csv")
+
+intmod <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~1)
+
+mod1 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$Inhibitor)
+
+mod2 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$`Cell Line`)
+
+mod3 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$VHL)
+
+mod4 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$`Concentration uM`)
+
+mod5 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$Inhibitor * Cell_Inhibition_Schoenfeld$`Cell Line`)
+
+mod6 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$Inhibitor * Cell_Inhibition_Schoenfeld$VHL)
+
+mod7 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$Inhibitor * Cell_Inhibition_Schoenfeld$`Concentration uM`)
+
+mod8 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$`Cell Line` * Cell_Inhibition_Schoenfeld$VHL)
+
+mod9 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival~Cell_Inhibition_Schoenfeld$`Cell Line` * Cell_Inhibition_Schoenfeld$`Concentration uM`)
+
+mod10 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival ~ Cell_Inhibition_Schoenfeld$Inhibitor * Cell_Inhibition_Schoenfeld$`Cell Line` * Cell_Inhibition_Schoenfeld$VHL * Cell_Inhibition_Schoenfeld$`Concentration uM`)
+
+mod11 <- lm(Cell_Inhibition_Schoenfeld$PercentSurvival ~ Cell_Inhibition_Schoenfeld$Inhibitor + Cell_Inhibition_Schoenfeld$`Cell Line` + Cell_Inhibition_Schoenfeld$VHL + Cell_Inhibition_Schoenfeld$`Concentration uM` + Cell_Inhibition_Schoenfeld$Inhibitor:Cell_Inhibition_Schoenfeld$`Cell Line` + Cell_Inhibition_Schoenfeld$Inhibitor:Cell_Inhibition_Schoenfeld$VHL + Cell_Inhibition_Schoenfeld$Inhibitor:Cell_Inhibition_Schoenfeld$`Concentration uM` + Cell_Inhibition_Schoenfeld$`Cell Line`:Cell_Inhibition_Schoenfeld$VHL + Cell_Inhibition_Schoenfeld$`Cell Line`:Cell_Inhibition_Schoenfeld$`Concentration uM`+ Cell_Inhibition_Schoenfeld$VHL:Cell_Inhibition_Schoenfeld$`Concentration uM`)
+
+library(AICcmodavg)
+
+AICc(intmod)
+
+AICc(mod1)
+
+AICc(mod2)
+
+AICc(mod3)
+
+AICc(mod4)
+
+AICc(mod5)
+
+AICc(mod6)
+
+AICc(mod7)
+
+AICc(mod8)
+
+AICc(mod9)
+
+AICc(mod10)
+
+AICc(mod11)
+
+models <- list(Mod1 = mod1, Mod2 = mod2, Mod3 = mod3, Mod4 = mod4, Mod5 = mod5, Mod6 = mod6, Mod7 = mod7, Mod8 = mod8, Mod9 = mod9, Mod10 = mod10, Mod11 = mod11)
+
+aictab(cand.set = models)
+```
+## I started with univariate models and worked my way up to the full model to keep myself from getting confused and mixing up variables.
+
+## After calculating Delta AICc, Model 11 explains the data the best.
+
+## No other models have a Delta AICc less than 2, and cannot compete with Model 11 as the best model.
+
+```{r}
+summary(mod11)
+```
+## Features that have p-values < 0.05 = `Cell Line`RCC10, `Concentration uM`, and InhibitorGNE-140:VHLVHL+
+
+## Since the additive Model 11 is the best model, the p-value for concentration shows that this factor has a high impact on cell survival. The significance of Cell Line RCC10 indicates that cell survival varies depending on which line is treated. Lastly, the effectiveness of InhibitorGNE-140 depends on whether the cells are VHL positive or negative.

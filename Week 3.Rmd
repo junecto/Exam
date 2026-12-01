@@ -1,0 +1,80 @@
+---
+title: "Assignment 3.Rmd"
+author: "June Cumento"
+date: "2026-09-08"
+output:
+  word_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+library(readr)
+wheat <- read.csv("Datasets/wheat.csv")
+View(wheat)
+```
+
+## Hypothesis: Yield is affected by the six variables (mean # of overwintering plants, mean # of ears, soil pH, content of P, content of K, or content of Mg).
+
+## Types of variables: numerical (count: "winter", "ears", "P", "K", Mg"; continuous: "pH")
+
+## Response variable: "yield"
+
+## Focal predictors: "winter" & "ears"
+
+## Covariates "pH", "P", "K", "Mg"
+
+## Descriptive Statistics
+```{r}
+summary(wheat)
+```
+
+## Visual Data Exploration
+```{r}
+hist(wheat$winter, main = "Distribution of Mean # of Overwintering Plants per m2", xlab="Winter")
+hist(wheat$ears, main = "Distribution of Mean # of Ears per m2", xlab="Ears")
+hist(wheat$pH, main = "Distribution of Soil pH", xlab="pH")
+hist(wheat$P, main = "Distribution of P Content", xlab="P")
+hist(wheat$K, main = "Distribution of K Content", xlab="K")
+hist(wheat$Mg, main = "Distribution of Mg Content", xlab="Mg")
+
+
+boxplot(wheat)
+```
+
+## Pairwise scatterplots & correlation matrices
+```{r}
+pairs(wheat[,1:7])
+cor(wheat[,1:7])
+
+wheat_corr <- cor(wheat[,1:7])
+corrplot::corrplot(wheat_corr, method = "color")
+corrplot::corrplot(wheat_corr, method = "number")
+```
+
+## Any outliers? Associations?
+
+## Outliers: "ears" = 968; "pH" = 6.9, 7; "K" = 167, 160, 170, 171, 184, 218, 222, 282, 324; "Mg" = 68, 69, 72
+## Left shows y-axis labels, Top shows x-axis labels
+## Strongest positive associations: pH vs. P 
+## Moderate positive associations: yield vs. winter, winter vs. pH, pH vs. K, P vs. K
+## Little to no POSITIVE correlation: yield vs. ears, yield vs. Mg, winter vs. ears, winter vs. P, winter vs. K, winter vs. Mg, ears, vs. pH, ears vs. P, ears vs. K, ears vs. Mg, pH vs. Mg, P vs. Mg (NO correlation), K vs. Mg
+## Little to no NEGATIVE  correlation: yield vs. pH, yield vs. P, yield vs. K
+
+## The mean number of overwintering plants per m2 is most likely to predict yield.
+
+## Model for predicting yield: Simple linear regression
+```{r}
+plot(wheat$winter,wheat$yield, ylab = "Yield", xlab = "Mean # of Overwintering Plants per m2")
+lm(formula=wheat$yield~wheat$winter)
+abline(a=7.132326, b=0.005061)
+```
